@@ -1,48 +1,40 @@
-# eco-media-realtime-api
+﻿# eco-media-realtime-api
 
-A typed realtime HTTP API with in-memory persistence, request validation, and health reporting.
+A strict TypeScript HTTP API for managing media releases and collecting bounded audience telemetry.
 
-## Domain
+## Run and validate
 
-This repository implements a concrete media production design around assets and publication records.
-
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
+Requires Node.js 22 or newer.
 
 ```powershell
 npm ci
+npm run lint
+npm run check
+npm test
+npm run build
 npm start
 ```
 
-- `GET /health`
-- `GET /assets`
-- `POST /assets`
+The service listens on `127.0.0.1:4173` by default. Set `PORT` and `HOST` to override it.
+
+## HTTP API
+
+- `GET /health` — liveness and service name.
+- `GET /releases` — latest 100 releases.
+- `POST /releases` — create `{ "id", "title", "status", "channel", "scheduledAt?" }`; statuses are `draft`, `scheduled`, `published`, or `archived`.
+- `POST /telemetry` — ingest `{ "events": [{ "id", "releaseId", "kind", "occurredAt?", "value?" }] }`. Kinds are `impression`, `play`, `completion`, and `reaction`.
+- `GET /telemetry?releaseId=<id>&limit=50` — newest retained events, maximum page size 100.
+- `GET /audience?releaseId=<id>` — aggregate audience counts by release.
 
 Example:
 
 ```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/assets
+curl.exe -H "Content-Type: application/json" -d '{"id":"premiere-1","title":"Launch","status":"published","channel":"web"}' http://127.0.0.1:4173/releases
+curl.exe -H "Content-Type: application/json" -d '{"events":[{"id":"evt-1","releaseId":"premiere-1","kind":"play"}]}' http://127.0.0.1:4173/telemetry
 ```
 
-## Tests
+## Bounds and runtime model
 
-```powershell
-npm ci
-npm test
-npm run check
-```
+JSON requests are limited to 64 KiB, telemetry batches to 100 events, retained telemetry to 5,000 events (oldest events are evicted), and release records to 1,000. Event IDs are checked for duplicates while retained. State is intentionally in-memory and resets on process restart; use a durable event store for production deployments.
 
-## Scope
-
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+See [architecture](docs/architecture.md) and the [project site](docs/index.html).
