@@ -1,6 +1,7 @@
 ﻿import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
+import { withPlatform } from "./platform.js";
 
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_RELEASES = 1_000;
@@ -98,7 +99,7 @@ function pageSize(value: string | null): number {
 export function createMediaServer(): Server {
   const releases: MediaRelease[] = [];
   const events: AudienceEvent[] = [];
-  return createServer(async (request, response) => {
+  const server = createServer(async (request, response) => {
     try {
       const url = new URL(request.url ?? "/", "http://localhost");
       if (request.method === "GET" && url.pathname === "/health") return send(response, 200, { status: "ok", service: "eco-media-realtime-api" });
@@ -152,6 +153,7 @@ export function createMediaServer(): Server {
       return send(response, status, { error: error instanceof Error ? error.message : "internal server error" });
     }
   });
+  return withPlatform(server, "eco-media-realtime-api");
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
