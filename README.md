@@ -1,40 +1,77 @@
-﻿# eco-media-realtime-api
+<div align="center">
 
-A strict TypeScript HTTP API for managing media releases and collecting bounded audience telemetry.
+# eco-media-realtime-api
 
-## Run and validate
+**ECO-SYS | Media Realtime Api**
 
-Requires Node.js 22 or newer.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/simoouahbiGHALINOA/eco-media-realtime-api/blob/main/LICENSE.md)
+[![Technology: React and TypeScript](https://img.shields.io/badge/Technology-React%20and%20TypeScript-informational.svg)](https://github.com/simoouahbiGHALINOA/eco-media-realtime-api)
+
+</div>
+
+---
+
+## Overview
+
+**eco-media-realtime-api** is the ECO-SYS project for real-time application interfaces. It is maintained as
+an independent repository, with its own source, project identity, and release
+history. This README describes this repository specifically; it does not
+replace its project or claim features that are not implemented here.
+
+## Project layout
+
+- src/ - application or library source.
+- public/ - static assets, when used by this project.
+- .github/workflows/ - repository automation and CI.
+- LICENSE.md - the license terms applying to this repository.
+
+## Language metrics
+
+The table is generated from the byte sizes of first-party source files.
+
+<!-- language-metrics:start -->
+| Language | Equal starter share | Measured source share | Files | File types | Starter |
+|----------|---------------------|-----------------------|-------|------------|---------|
+| 🦀 Rust | 12.5% | 0.7% | 1 | `.rs` | [Open](./starters/rust/README.md) |
+| 🐹 Go | 12.5% | 0.7% | 2 | `.go` | [Open](./starters/go/README.md) |
+| 🐍 Python | 12.5% | 1.6% | 4 | `.py` | [Open](./starters/python/README.md) |
+| 🔷 TypeScript | 12.5% | 54.5% | 30 | `.ts, .tsx` | [Open](./starters/typescript/README.md) |
+| ⚡ JavaScript | 12.5% | 17.6% | 8 | `.js, .mjs, .cjs` | [Open](./starters/javascript/README.md) |
+| 🗃️ SQL | 12.5% | 0.5% | 5 | `.sql` | [Open](./starters/sql/README.md) |
+| 🎨 CSS | 12.5% | 23.9% | 7 | `.css` | [Open](./starters/css/README.md) |
+| 🌐 HTML | 12.5% | 0.5% | 2 | `.html, .htm` | [Open](./starters/html/README.md) |
+<!-- language-metrics:end -->
+
+## Development
+
+The primary implementation technology is **React and TypeScript**.
 
 ```powershell
 npm ci
-npm run lint
-npm run check
-npm test
+npm run dev
 npm run build
-npm start
 ```
 
-The service listens on `127.0.0.1:4173` by default. Set `PORT` and `HOST` to override it.
+Run the project-specific CI workflow before publishing changes. Add required
+credentials only through the host's secret manager; do not commit secrets.
 
-## HTTP API
+## ECO-SYS integration
 
-- `GET /health` — liveness and service name.
-- `GET /releases` — latest 100 releases.
-- `POST /releases` — create `{ "id", "title", "status", "channel", "scheduledAt?" }`; statuses are `draft`, `scheduled`, `published`, or `archived`.
-- `POST /telemetry` — ingest `{ "events": [{ "id", "releaseId", "kind", "occurredAt?", "value?" }] }`. Kinds are `impression`, `play`, `completion`, and `reaction`.
-- `GET /telemetry?releaseId=<id>&limit=50` — newest retained events, maximum page size 100.
-- `GET /audience?releaseId=<id>` — aggregate audience counts by release.
+This repository includes an ecosystem config and an AES-256-GCM sealed config. The
+GitHub Actions workflow uses the repository secret `ECO_ENCRYPTION_KEY` to create
+and verify the encrypted artifact. Keep that key in repository Actions secrets;
+never commit the key itself.
 
-Example:
+## License
 
-```powershell
-curl.exe -H "Content-Type: application/json" -d '{"id":"premiere-1","title":"Launch","status":"published","channel":"web"}' http://127.0.0.1:4173/releases
-curl.exe -H "Content-Type: application/json" -d '{"events":[{"id":"evt-1","releaseId":"premiere-1","kind":"play"}]}' http://127.0.0.1:4173/telemetry
-```
+This repository's license is documented in [MIT](https://github.com/simoouahbiGHALINOA/eco-media-realtime-api/blob/main/LICENSE.md).
+See the [ECO-SYS ecosystem](https://github.com/simoouahbiGHALINOA/HYPERSCALE-ecosystem)
+for related projects and shared tooling.
 
-## Bounds and runtime model
+---
 
-JSON requests are limited to 64 KiB, telemetry batches to 100 events, retained telemetry to 5,000 events (oldest events are evicted), and release records to 1,000. Event IDs are checked for duplicates while retained. State is intentionally in-memory and resets on process restart; use a durable event store for production deployments.
+<div align="center">
 
-See [architecture](docs/architecture.md) and the [project site](docs/index.html).
+[Repository](https://github.com/simoouahbiGHALINOA/eco-media-realtime-api) | [README](https://github.com/simoouahbiGHALINOA/eco-media-realtime-api#readme) | [License](https://github.com/simoouahbiGHALINOA/eco-media-realtime-api/blob/main/LICENSE.md)
+
+</div>
