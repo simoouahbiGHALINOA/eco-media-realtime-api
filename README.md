@@ -77,13 +77,13 @@ for related projects and shared tooling.
 </div>
 
 <!-- ECO-SYS PROFILE START -->
-## 📹 🎧 📡 🔌 🧰 🥨 🦦 Media Realtime Api
+## 📹 Media Realtime Api
 
-**About:** Realtime API for media release lifecycle management and bounded audience telemetry.
+**About 🎧:** Realtime API for media release lifecycle management 📡 and bounded audience telemetry. | ECO-SYS
 
-🔗 **Website:** [https://simoouahbighalinoa.github.io/eco-media-realtime-api/](https://simoouahbighalinoa.github.io/eco-media-realtime-api/)
+🔌 **Website:** [https://simoouahbighalinoa.github.io/eco-media-realtime-api/](https://simoouahbighalinoa.github.io/eco-media-realtime-api/)
 
-💻 **Contribute:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests.
+**Contribute 🧰:** Developers, researchers, educators, and community members are invited to explore, share feedback, improve documentation, and propose practical changes through issues and pull requests. 🥨
 
-✨ **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
+🦦 **Guiding values:** Open collaboration | clear documentation | reliable, useful software.
 <!-- ECO-SYS PROFILE END -->
