@@ -1,5 +1,5 @@
 {
-  "name": "eco-media-realtime-api",
+  "name": "@eco/media-realtime-api",
   "private": true,
   "version": "1.0.0",
   "license": "MIT",
